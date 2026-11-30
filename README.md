@@ -64,9 +64,12 @@ different revision, with no clone duplication and no branch contention.
 - **[Coordinator role](roles/coordinator.md)** — opt-in orchestration, current
   scope, visible ownership and delivery. Say “you are a coordinator; get going”
   in a collection with its current goal recorded in `WTC-SCOPE.md`.
+- **[Planner role](roles/planner.md)** — opt-in planning with the human: issue
+  shaping, triage, release targets and decisions on the forge, handed to the
+  coordinator for execution. Say “you are the planner.”
 - **`skills/`** — harness additions and overrides of agent-facing procedures. The
   `wtc-*` skills (`wtc-new`, `wtc-open`, `wtc-catch-up`, `wtc-pr`, …) ship with
-  the pinned CLI; this harness adds `taba-coordinate` without overriding them.
+  the pinned CLI; this harness adds `taba-coordinate` and `taba-plan` without overriding them.
 - **`tests/`** — checks for the pinned CLI command surface, agent hooks, and
   publication guard. `tests/README.md` shows how to run them.
 
