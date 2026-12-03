@@ -53,6 +53,14 @@ without skill discovery read the same Markdown directly. The collection's
 pointers. A role invocation does not revive completed tasks or grant new merge,
 release or retirement authority. Other sessions remain ordinary task sessions.
 
+## Planner role
+
+When the user asks “you are the planner” or otherwise assigns planning, use
+`taba-plan` and read `harness/roles/planner.md`. The planner shapes issues,
+triages and records release targets and human decisions on the forge; the
+coordinator executes accepted work. The planner opens no collections, branches
+or PRs.
+
 ## Stay in this collection
 
 Your working set is this collection root: `harness/` and the repo siblings
