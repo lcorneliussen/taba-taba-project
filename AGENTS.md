@@ -13,10 +13,10 @@ in `instructions/development-workflows.md`.
 ## Which repositories a task needs
 
 A collection starts with the repository you were asked for. Add the others a
-task turns out to need with `wtc add-repo`, and say why in `WTC-SCOPE.md`:
+task turns out to need with `taba add-repo`, and say why in `SCOPE.md`:
 
-- **wtc-site** describes wtc. Work on what the site says about commands,
-  install or behaviour needs **wtc-cli** beside it: read its `docs/` there
-  rather than from memory, and fix the docs in wtc-cli when they are wrong.
-- **wtc-cli** changes that people see (commands, flags, install) usually need
-  the site updated too: add **wtc-site** when a change lands in its docs.
+- **taba-site** describes taba. Work on what the site says about commands,
+  install or behaviour needs **taba** beside it: read its `docs/` there
+  rather than from memory, and fix the docs in taba when they are wrong.
+- **taba** changes that people see (commands, flags, install) usually need
+  the site updated too: add **taba-site** when a change lands in its docs.

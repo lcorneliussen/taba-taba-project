@@ -24,24 +24,20 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
-      - name: Install pinned wtc release
+      - name: Install pinned taba release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version="$(cat .wtc-cli-version)"
+          version="$(cat .taba-version)"
           case "$(uname -s)" in Darwin) os=darwin ;; Linux) os=linux ;; esac
           case "$(uname -m)" in arm64|aarch64) arch=arm64 ;; x86_64) arch=amd64 ;; esac
-          # From 0.2.0 releases ship taba_* archives, which contain wtc as well.
           gh release download "v${version}" -R lcorneliussen/taba -p checksums.txt
-          for name in taba wtc; do
-            asset="${name}_${version}_${os}_${arch}.tar.gz"
-            grep -q "  ${asset}$" checksums.txt && break
-          done
+          asset="taba_${version}_${os}_${arch}.tar.gz"
           gh release download "v${version}" -R lcorneliussen/taba -p "$asset"
           grep "  ${asset}$" checksums.txt | shasum -a 256 -c -
-          mkdir -p "$RUNNER_TEMP/wtc-bin"
-          tar -xzf "$asset" -C "$RUNNER_TEMP/wtc-bin" wtc
-          echo "$RUNNER_TEMP/wtc-bin" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/taba-bin"
+          tar -xzf "$asset" -C "$RUNNER_TEMP/taba-bin" taba
+          echo "$RUNNER_TEMP/taba-bin" >> "$GITHUB_PATH"
       - name: Check native reference and agent hooks
         run: |
           python3 tests/native_reference_test.py

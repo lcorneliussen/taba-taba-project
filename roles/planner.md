@@ -25,7 +25,7 @@ comments. Nothing else.
 
 ## Start from current intent
 
-1. Read `WTC-SCOPE.md`, the repository instructions and the coordinator role.
+1. Read `SCOPE.md`, the repository instructions and the coordinator role.
    Establish what planning authority the scope records, the current release
    goal, holds and protected work.
 2. Confirm the scope records this planner as the owner of planning metadata

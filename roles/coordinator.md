@@ -6,7 +6,7 @@ named `main` does not activate the role or grant authority over other collection
 
 ## Start from current intent
 
-1. Read the collection entry point, `WTC-SCOPE.md`, repository instructions and
+1. Read the collection entry point, `SCOPE.md`, repository instructions and
    any private continuation records named by the scope. Follow `taba-start` when
    starting a fresh collection or consuming a handoff (see the older-pin skill
    naming guidance below).
@@ -296,7 +296,7 @@ archive state.
 Keep the instruction layers small and distinct:
 
 - This role holds reusable coordination procedure.
-- `WTC-SCOPE.md` holds this collection's current goal, authority, holds, ownership
+- `SCOPE.md` holds this collection's current goal, authority, holds, ownership
   and pointers. Replace stale checkpoints instead of appending a historical log.
   Keep it and any continuation note small; they point at the forge backlog and
   private evidence rather than copying them.
