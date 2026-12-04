@@ -21,16 +21,16 @@ with tempfile.TemporaryDirectory() as tmp:
     nested = collection / "app" / "src"
     nested.mkdir(parents=True)
     (collection / "harness").mkdir()
-    (collection / "harness" / ".wtc-cli-version").write_text(
-        (root / ".wtc-cli-version").read_text()
+    (collection / "harness" / ".taba-version").write_text(
+        (root / ".taba-version").read_text()
     )
     binary = base / "bin"
     binary.mkdir()
     log = base / "calls"
-    wtc = binary / "wtc"
-    wtc.write_text('#!/bin/sh\nprintf "%s|%s\\n" "$PWD" "$*" >> "$WTC_HOOK_LOG"\n')
-    wtc.chmod(0o755)
-    env = dict(os.environ, PATH=f"{binary}:/usr/bin:/bin", WTC_HOOK_LOG=str(log), CLAUDE_PROJECT_DIR=str(nested))
+    taba = binary / "taba"
+    taba.write_text('#!/bin/sh\nprintf "%s|%s\\n" "$PWD" "$*" >> "$TABA_HOOK_LOG"\n')
+    taba.chmod(0o755)
+    env = dict(os.environ, PATH=f"{binary}:/usr/bin:/bin", TABA_HOOK_LOG=str(log), CLAUDE_PROJECT_DIR=str(nested))
 
     for mode, command in commands.items():
         subprocess.run(["bash", "-c", command], cwd=nested, env=env, input="{}", text=True, check=True)
@@ -40,19 +40,19 @@ with tempfile.TemporaryDirectory() as tmp:
     ]
 
     mise = binary / "mise"
-    mise.write_text('#!/bin/sh\nprintf "%s|%s\\n" "$PWD" "$*" >> "$WTC_HOOK_LOG"\n')
+    mise.write_text('#!/bin/sh\nprintf "%s|%s\\n" "$PWD" "$*" >> "$TABA_HOOK_LOG"\n')
     mise.chmod(0o755)
     log.unlink()
     subprocess.run(["bash", "-c", commands["--wrap"]], cwd=nested, env=env, input="{}", text=True, check=True)
-    assert log.read_text().splitlines() == [f"{collection}|exec -- wtc agent-env --wrap"]
-    mise.write_text('#!/bin/sh\nprintf "%s|%s\\n" "$PWD" "$*" >> "$WTC_HOOK_LOG"\nexit 42\n')
+    assert log.read_text().splitlines() == [f"{collection}|exec -- taba agent-env --wrap"]
+    mise.write_text('#!/bin/sh\nprintf "%s|%s\\n" "$PWD" "$*" >> "$TABA_HOOK_LOG"\nexit 42\n')
     log.unlink()
     for mode, command in commands.items():
         subprocess.run(["bash", "-c", command], cwd=nested, env=env, input="{}", text=True, check=True)
     assert log.read_text().splitlines() == [
-        f"{collection}|exec -- wtc agent-env --write",
+        f"{collection}|exec -- taba agent-env --write",
         f"{collection}|agent-env --write",
-        f"{collection}|exec -- wtc agent-env --wrap",
+        f"{collection}|exec -- taba agent-env --wrap",
         f"{collection}|agent-env --wrap",
     ]
     mise.unlink()

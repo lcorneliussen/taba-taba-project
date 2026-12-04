@@ -1,7 +1,7 @@
 # Scope — {{COLLECTION}}
 
-<!-- Template: harness/collection-SCOPE.md, seeded into <collection>/WTC-SCOPE.md.
-     Local and ephemeral: this file dies with the collection (`wtc retire`).
+<!-- Template: harness/collection-SCOPE.md, seeded into <collection>/SCOPE.md.
+     Local and ephemeral: this file dies with the collection (`taba retire`).
      Durable task state — decisions, PR links — belongs in the issue and the
      PR. Keep this short enough that an agent reads all of it before starting
      work. Widening the scope is a deliberate edit; see
@@ -10,7 +10,7 @@
 ## Task
 
 (One paragraph: what this collection exists to do, and what "done" looks like.
- Seeded from HANDOFF.md by /wtc-start.)
+ Seeded from HANDOFF.md by /taba-start.)
 
 ## Tracking
 

@@ -1,7 +1,7 @@
 # Worktree-collection workspace
 
 This workspace organizes multi-repo work as **worktree
-collections** (**wtc**) — named folders of git worktrees that all share bare
+collections** — named folders of git worktrees that all share bare
 clones. One layout, no modes. Standing this up in an empty folder:
 `bootstrap.md` at the harness repo root.
 
@@ -27,11 +27,11 @@ clones. One layout, no modes. Standing this up in an empty folder:
 |---|---|
 | **Bare owner** | `.bare/<repo>.git` — the single local clone; all worktrees hang off it |
 | **Workspace root** | The folder holding every collection plus `.bare/`. Not a git repo |
-| **Collection** (collection root, wtc) | Named folder with `harness/` + its repo siblings, for **one** task or purpose. This is what you open |
+| **Collection** (collection root) | Named folder with `harness/` + its repo siblings, for **one** task or purpose. This is what you open |
 | **Repo siblings** | The repo worktrees inside one collection — the working set |
 | **Collection siblings** | The other collections under the workspace root — other tasks, off-limits unless the user names one ([collection-context.md](collection-context.md)) |
 | **Development tip** | Per-repo `default_ref` in `.harness-repos.yml` (`origin/main` / `origin/develop`) |
-| **Branch-off** | Create a new collection with selected repos (`wtc new`) |
+| **Branch-off** | Create a new collection with selected repos (`taba new`) |
 | **Catch-up** | Fetch/prune bares, fast-forward clean tip worktrees (rules in `AGENTS.md`) |
 
 ## Rules
@@ -56,7 +56,7 @@ git --git-dir=.bare/<repo>.git fetch --all --prune
 ```
 
 Then add the repo to `.harness-repos.yml` (tracked) and rerun
-`wtc registry refresh` to update the local `.harness-repos`.
+`taba registry refresh` to update the local `.harness-repos`.
 
 ## Unmanaged siblings (`ext.`)
 
@@ -81,13 +81,13 @@ a valid identifier.
 
 This works because the tools are worktree-driven, not registry-driven:
 
-- `wtc` resolves any worktree to its real owner via
+- `taba` resolves any worktree to its real owner via
   `git rev-parse --git-common-dir`, so fetching and teardown reach `ext.`
   siblings on the same path as registry repos — status refreshes them and
   retire prunes them, with no `.bare/` entry to look up.
-- `wtc status --no-watch` walks the collection's directories and only requires a
+- `taba status --no-watch` walks the collection's directories and only requires a
   `.git` entry, so the sibling appears in the table like any other.
-- `wtc env setup` iterates the registry, so an unmanaged repo simply
+- `taba env setup` iterates the registry, so an unmanaged repo simply
   gets no port — which is correct; it has no `port_offset` to claim.
 
 One consequence remains: default-ref lookup is name-keyed and falls back to
@@ -97,30 +97,30 @@ sibling that develops on `develop` will read as behind when it is not.
 
 ## Creating a collection
 
-A wtc can start from a plain slug, an issue, a tracker ticket, or a PR:
+A taba can start from a plain slug, an issue, a tracker ticket, or a PR:
 
 ```bash
-wtc new fix-login-flow api        # slug
-wtc new --issue api-foh7 paging-clamp       # issue (owning repo auto-included)
-wtc new --tracker PROJ-123 rate-limits api
-wtc new --pr api#41               # review wtc on the PR's head branch
-wtc review start api#41           # review-only: someone else's PR, no writes
-wtc add-repo <repo> [<repo> ...]    # bring repos into this collection later
+taba new fix-login-flow api        # slug
+taba new --issue api-foh7 paging-clamp       # issue (owning repo auto-included)
+taba new --tracker PROJ-123 rate-limits api
+taba new --pr api#41               # review taba on the PR's head branch
+taba review start api#41           # review-only: someone else's PR, no writes
+taba add-repo <repo> [<repo> ...]    # bring repos into this collection later
 ```
 
-`wtc new` accepts these collection-creation options through the pinned CLI.
+`taba new` accepts these collection-creation options through the pinned CLI.
 For a PR review collection, the native command verifies the exact head and
 records the appropriate push command in `HANDOFF.md`, including when another
 worktree already has the PR branch checked out.
 
-`wtc add-repo <repo> [repo ...]` extends the current collection through the
+`taba add-repo <repo> [repo ...]` extends the current collection through the
 pinned CLI. Use `--collection <name>` only when deliberately targeting another
 collection. The native command refreshes the env, links gitignored secrets,
 updates skills and MCP configuration, then runs each new repo's init hook.
 
 Naming follows the source: `<slug>`, `<issue-id>-<slug>`, `<tracker-key>-<slug>`,
 or `<repo>-pr<n>`. That name is the branch the work is *expected* to get — it
-goes into the launch note, and a tracker wtc's linking issue is created while
+goes into the launch note, and a tracker taba's linking issue is created while
 consuming that note.
 
 **Siblings are created detached at their `default_ref`**, with no branch. A
@@ -130,25 +130,25 @@ every collection sit on it at once, and the branch is created at the first
 commit, when its name is actually known
 (`development-workflows.md` → "The resting state is the tip"). `--pr` is the
 exception: review work pushes to the PR's head, so that one branch is checked
-out for real. Reviewing a PR you do not own is different: `wtc review start
-<repo>#<n>` (or `wtc new --pr … --review`) makes the collection review-only,
+out for real. Reviewing a PR you do not own is different: `taba review start
+<repo>#<n>` (or `taba new --pr … --review`) makes the collection review-only,
 with pushing disabled from the PR worktree and the author's review steps
 refused. `--tip` is accepted and ignored — it is the default now.
 
 Both tools clone missing bare owners on demand, write the collection env
-(ports), link the `wtc-*` skills into the collection root so the agent
+(ports), link the `taba-*` skills into the collection root so the agent
 CLIs discover them (`skills.md`), and run each repo's init hook — see
 `hooks-and-env.md`.
 
 ## Opening a collection
 
-- **Several collections at once**: `wtc open [<collection> …]` opens
+- **Several collections at once**: `taba open [<collection> …]` opens
   each as a workspace in the workspace root's herdr session — agent + shell at
   the collection root, collection env preloaded. This is the way to keep
   multiple wtcs in flight without a pile of terminal windows; see
   `instructions/herdr.md`. Optional, like mise.
-- **Whole collection**: `wtc browse` opens one LazyVim with a vim
-  tab per sibling in this window; `wtc open --add browse` puts it in the
+- **Whole collection**: `taba browse` opens one LazyVim with a vim
+  tab per sibling in this window; `taba open --add browse` puts it in the
   herdr `browse` pane. Or open the
   collection root in VS Code (or Cursor —
   currently not part of this tooling, but works the same) as a multi-root
@@ -169,8 +169,8 @@ files).
 ## Retiring a collection
 
 ```bash
-wtc retire <collection>             # from a different collection
-wtc retire .                        # from this collection's Herdr workspace
+taba retire <collection>             # from a different collection
+taba retire .                        # from this collection's Herdr workspace
 ```
 
 Runs teardown hooks, refuses if any sibling has uncommitted or unpushed work
@@ -185,4 +185,4 @@ work lives on GitHub
 and in the bares; the collection folder itself carries **no durable state by
 design** — see `AGENTS.md` → "State lives in git". A `HANDOFF.md` still
 present at retire time is a smell: it should have been consumed and deleted
-by the first agent launched on the wtc.
+by the first agent launched on the collection.

@@ -18,7 +18,7 @@ different revision, with no clone duplication and no branch contention.
     <repo>.git             # bare owners, cloned from the forge
   <collection>/            # one folder per task
     AGENTS.md              # entry point, linked from harness/collection-AGENTS.md
-    WTC-SCOPE.md           # what THIS collection is for
+    SCOPE.md           # what THIS collection is for
     harness/               # this repo's worktree — configuration + instructions
     <repo>/                # repo siblings, one per repo in scope
     ext.<repo>/            # unmanaged sibling, owner lives elsewhere
@@ -49,7 +49,7 @@ different revision, with no clone duplication and no branch contention.
 - **`instructions/development-workflows.md`** — detached tips, when a branch
   gets created, how an issue ID reaches a branch name.
 - **`instructions/hooks-and-env.md`** — the per-repo lifecycle hooks, the
-  collection env (ports, `WTC_CONFIG_ROOT`), and how agent shells get
+  collection env (ports, `TABA_CONFIG_ROOT`), and how agent shells get
   sibling toolchains on PATH without `mise activate`.
 - **`instructions/secrets.md`** — the control root, the collection-scoped
   tier, and how to stop `gh`/`twg`/`jira` sharing one machine-global identity
@@ -63,18 +63,18 @@ different revision, with no clone duplication and no branch contention.
   tracker; ignore it if yours is not Atlassian.
 - **[Coordinator role](roles/coordinator.md)** — opt-in orchestration, current
   scope, visible ownership and delivery. Say “you are a coordinator; get going”
-  in a collection with its current goal recorded in `WTC-SCOPE.md`.
+  in a collection with its current goal recorded in `SCOPE.md`.
 - **[Planner role](roles/planner.md)** — opt-in planning with the human: issue
   shaping, triage, release targets and decisions on the forge, handed to the
   coordinator for execution. Say “you are the planner.”
 - **`skills/`** — harness additions and overrides of agent-facing procedures. The
-  `wtc-*` skills (`wtc-new`, `wtc-open`, `wtc-catch-up`, `wtc-pr`, …) ship with
+  `taba-*` skills (`taba-new`, `taba-open`, `taba-catch-up`, `taba-pr`, …) ship with
   the pinned CLI; this harness adds `taba-coordinate` and `taba-plan` without overriding them.
 - **`tests/`** — checks for the pinned CLI command surface, agent hooks, and
   publication guard. `tests/README.md` shows how to run them.
 
 ## What this repository is
 
-A **reference harness for the `wtc` CLI**, with portable instructions, skills,
+A **reference harness for the `taba` CLI**, with portable instructions, skills,
 and configuration. Install the pinned CLI release to run collection operations;
 use this repository to adapt the harness rules and hooks to your workspace.
