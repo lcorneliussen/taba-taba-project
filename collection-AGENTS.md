@@ -15,7 +15,7 @@ a branch.
   <other-collection>/        a COLLECTION SIBLING: someone else's task
   <this-collection>/         the COLLECTION ROOT — you are here
     AGENTS.md                this file (linked from harness/collection-AGENTS.md)
-    SCOPE.md             what THIS collection is for — read it next
+    SCOPE.md                 what THIS collection is for — read it next
     harness/                 tools, instructions, skills
     <repo>/                  REPO SIBLINGS: worktrees in scope for this task
     HANDOFF.md               only on a fresh collection — /taba-start, then gone
