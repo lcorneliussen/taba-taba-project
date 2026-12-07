@@ -15,7 +15,7 @@ Day-to-day geometry after this: `instructions/worktree-workspace.md`.
     …                             # others clone on demand
   main/                           # first collection — day-to-day tip
     AGENTS.md                     # entry point -> harness/collection-AGENTS.md
-    SCOPE.md                  # what this collection is for
+    SCOPE.md                      # what this collection is for
     harness/                      # agent-harness worktree
     <repo>/                       # siblings, added when you need them
 ```
@@ -36,7 +36,7 @@ before creating the first collection. After `taba env setup` generates
 | **`taba` CLI** | Collection creation, environment, skills, and status |
 | **Python 3** (`python3`) | Read and safely quote generated collection environment values |
 | **Forge SSH** | Clone from `git@github.com:<org>/…` |
-| **`gh`** | Auth check, PR review wtcs (`--pr`), `taba-status` PR cells, `taba-pr` |
+| **`gh`** | Auth check, PR review collections (`--pr`), `taba-status` PR cells, `taba-pr` |
 
 ```bash
 git --version
@@ -132,8 +132,8 @@ Commit it — it is the one file in this fork that is genuinely yours. Then run
 Now finish wiring the collection:
 
 ```bash
-taba env setup                # .env.collection + mise.toml
-taba skills render --seed-scope   # AGENTS.md entry point, skills, SCOPE.md
+taba env setup               # .env.collection + mise.toml
+taba skills render --seed-scope  # AGENTS.md entry point, skills, SCOPE.md
 ```
 
 To use a released `taba` CLI, commit its exact version (without the `v` tag
@@ -174,9 +174,9 @@ taba new --pr api#41
 ## 4. Open it
 
 ```bash
-taba open            # this collection, in herdr (if installed)
-taba browse          # LazyVim on the collection
-taba status --no-watch          # branches, PRs, dirty trees
+taba open           # this collection, in herdr (if installed)
+taba browse         # LazyVim on the collection
+taba status --no-watch         # branches, PRs, dirty trees
 ```
 
 Or open the collection root (`main/`) in an editor. Agents should be
@@ -198,7 +198,7 @@ workspace its own store instead, keyed off the control root:
 cd ..                                     # the collection root; mise loads .env.collection here
                                           # (no mise? set -a; . ./.env.collection; set +a)
 mkdir -p "${TABA_CONFIG_ROOT:?load the collection environment first}"/gh
-taba env setup              # emits GH_CONFIG_DIR now that it exists
+taba env setup             # emits GH_CONFIG_DIR now that it exists
 set -a; . ./.env.collection; set +a       # reload so GH_CONFIG_DIR reaches this shell
 gh auth login                             # writes into the scoped store
 gh auth status                            # confirm the identity is this workspace's

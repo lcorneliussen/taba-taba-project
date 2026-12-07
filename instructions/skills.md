@@ -97,10 +97,10 @@ sequence is merge → catch that worktree up → link, never the other way round
 cannot back.
 
 ```sh
-taba skills render                        # this collection
+taba skills render                       # this collection
 taba skills render --collection ../billing
-taba skills render --all --dry-run        # what every collection would get
-taba skills render --all                  # roll a landed skill out everywhere
+taba skills render --all --dry-run       # what every collection would get
+taba skills render --all                 # roll a landed skill out everywhere
 ```
 
 `--all` re-execs per collection, so each target selects its own CLI pin and
@@ -149,7 +149,8 @@ product repo, which is exactly the coupling this layout avoids.
    down are the ones with a decision in them — and the point at which the
    decision stops being the agent's (merging, force-pushing, killing a live
    pane).
-7. **Use the `taba-` prefix for new skills; retain existing `wtc-` names.**
+7. **Use the `taba-` prefix for skills.** The CLI still renders the old
+   `wtc-` names as shims while the compat switch is on.
    This groups them in `/`-autocomplete and avoids product skill collisions.
 
 ## Adding one
@@ -157,7 +158,7 @@ product repo, which is exactly the coupling this layout avoids.
 ```bash
 mkdir -p skills/taba-<name>
 $EDITOR skills/taba-<name>/SKILL.md     # frontmatter: name + description
-taba skills render                   # link it into this collection
+taba skills render                  # link it into this collection
 ```
 
 Then add it to the table in `AGENTS.md`. Other collections pick it up at their

@@ -100,12 +100,12 @@ sibling that develops on `develop` will read as behind when it is not.
 A taba can start from a plain slug, an issue, a tracker ticket, or a PR:
 
 ```bash
-taba new fix-login-flow api        # slug
-taba new --issue api-foh7 paging-clamp       # issue (owning repo auto-included)
+taba new fix-login-flow api       # slug
+taba new --issue api-foh7 paging-clamp      # issue (owning repo auto-included)
 taba new --tracker PROJ-123 rate-limits api
 taba new --pr api#41               # review taba on the PR's head branch
-taba review start api#41           # review-only: someone else's PR, no writes
-taba add-repo <repo> [<repo> ...]    # bring repos into this collection later
+taba review start api#41          # review-only: someone else's PR, no writes
+taba add-repo <repo> [<repo> ...]   # bring repos into this collection later
 ```
 
 `taba new` accepts these collection-creation options through the pinned CLI.
@@ -145,7 +145,7 @@ CLIs discover them (`skills.md`), and run each repo's init hook — see
 - **Several collections at once**: `taba open [<collection> …]` opens
   each as a workspace in the workspace root's herdr session — agent + shell at
   the collection root, collection env preloaded. This is the way to keep
-  multiple wtcs in flight without a pile of terminal windows; see
+  multiple collections in flight without a pile of terminal windows; see
   `instructions/herdr.md`. Optional, like mise.
 - **Whole collection**: `taba browse` opens one LazyVim with a vim
   tab per sibling in this window; `taba open --add browse` puts it in the
@@ -169,8 +169,8 @@ files).
 ## Retiring a collection
 
 ```bash
-taba retire <collection>             # from a different collection
-taba retire .                        # from this collection's Herdr workspace
+taba retire <collection>            # from a different collection
+taba retire .                       # from this collection's Herdr workspace
 ```
 
 Runs teardown hooks, refuses if any sibling has uncommitted or unpushed work

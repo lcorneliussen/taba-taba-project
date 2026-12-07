@@ -3,7 +3,7 @@
 #
 # Tracked and authoritative. The generated local counterpart mapping each name
 # to its bare owner on this machine is `.harness-repos`, written by
-# `wtc registry refresh` (gitignored).
+# `taba registry refresh` (gitignored).
 #
 # Parsed by the CLI, so the shape is load-bearing:
 #   * a repo block starts with a `- name: <repo>` line
@@ -43,15 +43,15 @@ repositories:
     remote: git@github.com:lcorneliussen/taba-site.git
     default_ref: origin/main
     port_offset: 1
-    role: The official wtc site — the product this workspace exists to build; what it says about wtc comes from wtc-cli.
+    role: The official taba site — the product this workspace exists to build; what it says about taba comes from the taba repo.
 
-  # The wtc CLI and its OpenClaw plugin: the product the site describes. Its
+  # The taba CLI and its OpenClaw plugin: the product the site describes. Its
   # docs/ are the source of truth for commands and behaviour.
   - name: taba
     aliases: [wtc-cli]
     remote: git@github.com:lcorneliussen/taba.git
     default_ref: origin/main
-    role: The wtc CLI and OpenClaw plugin — what the site describes; its docs/ are the source of truth.
+    role: The taba CLI and OpenClaw plugin — what the site describes; its docs/ are the source of truth.
 
   # Public boilerplate for a team OpenClaw server. Downstream derived works
   # copy it and port upstream changes by hand.
@@ -61,7 +61,7 @@ repositories:
     role: Public boilerplate for a team OpenClaw server — per-provider hosting, extension points, upgrade and backport flows.
 
   # Public derived work of clawfather-boilerplate, run locally with Docker
-  # Compose. The test bed for the boilerplate and for wtc integration. Serves
+  # Compose. The test bed for the boilerplate and for taba integration. Serves
   # the gateway locally: TABA_CLAW_PORT = base + 2 (also emitted as
   # WTC_CLAW_PORT for its old name).
   - name: taba-claw
@@ -69,7 +69,7 @@ repositories:
     remote: git@github.com:lcorneliussen/taba-claw.git
     default_ref: origin/main
     port_offset: 2
-    role: Docker Compose claw derived from clawfather-boilerplate, public — the OpenClaw gateway for working on wtc, run locally (bin/claw deploy); test bed and wtc integration.
+    role: Docker Compose claw derived from clawfather-boilerplate, public — the OpenClaw gateway for working on taba, run locally (bin/claw deploy); test bed and taba integration.
 
   # OpenClaw integration for Bitbucket Cloud pull requests, reviews and pipelines.
   - name: openclaw-bitbucket

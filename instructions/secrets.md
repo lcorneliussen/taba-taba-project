@@ -90,10 +90,10 @@ a compact one-shot table or `--json` for full metadata.
 `taba secrets link` links the configured files:
 
 ```sh
-taba secrets link                 # this harness worktree's collection
+taba secrets link                # this harness worktree's collection
 taba secrets link --collection ../billing --dry-run
-taba secrets link --repo api     # what init hooks pass
-taba secrets link --repo api         # native command
+taba secrets link --repo api    # what init hooks pass
+taba secrets link --repo api        # native command
 ```
 
 Because files are stored at their repo-relative path, the tool needs no
@@ -216,7 +216,7 @@ do that. Turning it on:
 ```sh
 cd <collection>                        # collection root, where .env.collection lives
 mkdir -p "$TABA_CONFIG_ROOT"/gh         # creating the store IS the opt-in
-taba env setup           # regenerate — GH_CONFIG_DIR now appears
+taba env setup          # regenerate — GH_CONFIG_DIR now appears
 ```
 
 Then re-enter the collection (or reopen the herdr workspace) so the new
@@ -237,7 +237,7 @@ location, so setting it once in the control root is the opt-in:
 
 ```sh
 echo 'TABA_TWG_SITE=<your-site-prefix>' >> "$TABA_CONFIG_ROOT"/wtc.env
-taba env setup --all     # TWG_SITE now appears in every collection
+taba env setup --all    # TWG_SITE now appears in every collection
 ```
 
 ### Where the variables actually reach

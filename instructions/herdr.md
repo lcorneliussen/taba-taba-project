@@ -2,7 +2,7 @@
 
 herdr is a terminal multiplexer for coding agents: panes survive detach, and
 it reports whether the agent in a pane is working, idle, or blocked. That is
-how several wtcs stay in flight at once. Optional, like mise — every other
+how several collections stay in flight at once. Optional, like mise — every other
 tool works without it.
 
 It is **ergonomics only**. A workspace is a view onto worktrees that already
@@ -91,24 +91,24 @@ folder minus a trailing `-wtc` or `-harness` — so `<project>-wtc/` → session
 **`<project>`**; override with `--session` or `$HARNESS_HERDR_SESSION`.
 
 ```bash
-taba open [<collection> …]    # this collection, or the named ones
-taba open --narrow            # switch to (or create) stacked tabs
-taba open --wide              # switch to (or create) stacked columns
-taba open --add browse        # add the browse pane (or shell)
-taba open --trim --all        # close idle tool panes everywhere
-taba open --all --list        # report every collection's agent state
+taba open [<collection> …]   # this collection, or the named ones
+taba open --narrow           # switch to (or create) stacked tabs
+taba open --wide             # switch to (or create) stacked columns
+taba open --add browse       # add the browse pane (or shell)
+taba open --trim --all       # close idle tool panes everywhere
+taba open --all --list       # report every collection's agent state
 herdr --session <project>                  # attach
 ```
 
 Run `taba open` from the collection root. The collection's pinned CLI must
 be installed before opening its panes.
 
-Opening is idempotent and repairs a taba whose agent exited. The session starts
+Opening is idempotent and repairs a collection whose agent exited. The session starts
 headless on demand, so opening never steals a terminal. `taba new` joins
 a **running** session automatically (`--open` starts one, `--no-open` skips),
 and `taba retire` closes the workspace with the collection.
 
-Claude panes start with `--dangerously-skip-permissions`: a taba is an isolated
+Claude panes start with `--dangerously-skip-permissions`: a collection is an isolated
 worktree on its own branch with no production credentials. `--agent-args`
 overrides, `--no-agent` skips the agent.
 
@@ -118,12 +118,12 @@ The status pane runs `taba status --tui`. It shows worktree branches, PR checks 
 working-tree state. The process view is available through `taba status --procs`.
 
 The opener puts a `status` pane in every taba, scoped to that collection —
-including wtcs opened before the pane existed, so re-running adds it without
+including collections opened before the pane existed, so re-running adds it without
 disturbing the agent. For a separate view, run:
 
 ```bash
 taba status --procs
-taba status --all                   # all collections, explicitly
+taba status --all                  # all collections, explicitly
 ```
 
 The TUI starts with the last snapshot and shows refresh progress on one line
@@ -168,9 +168,9 @@ The browse nvim listens on
 shortened and checksummed to fit the platform socket-path limit.
 
 ```bash
-taba browse              # this collection, in this terminal
-taba open --add browse   # the workspace's browse pane
-taba browse --here       # this terminal, even from an agent pane
+taba browse             # this collection, in this terminal
+taba open --add browse  # the workspace's browse pane
+taba browse --here      # this terminal, even from an agent pane
 ```
 
 For an interactive look at what the agents are actually running, bind a
@@ -245,7 +245,7 @@ supplies the missing Enter when herdr reports the submission stalled.
 ```bash
 taba new --issue api-1234 paging-clamp --open
 herdr --session <project> agent prompt api-1234-paging-clamp \
-  "Read HANDOFF.md at the taba root, then start." --wait
+  "Read HANDOFF.md at the collection root, then start." --wait
 ```
 
 ## Never kill running state
