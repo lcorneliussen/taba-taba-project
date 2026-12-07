@@ -1,8 +1,8 @@
-# Skills — `wtc-*` procedures across agent CLIs
+# Skills — `taba-*` procedures across agent CLIs
 
 The recurring collection actions are packaged as **skills**: `SKILL.md`
 procedure files the agent CLIs discover on their own and load only when a task
-matches. The generic `wtc-*` skills ship with the pinned CLI and render into
+matches. The generic `taba-*` skills ship with the pinned CLI and render into
 the collection's `.wtc/skills/`. A harness override, when one is added, lives
 in this repo under `skills/` and replaces the default of the same name. Either
 way the skill is exposed at each collection root by symlink.
@@ -17,8 +17,8 @@ markdown at a stable path.
 | Lives in | Holds |
 |---|---|
 | `instructions/*.md` | **Canon** — the rule, the geometry, the rationale. One source of truth. |
-| `wtc-*` skills (CLI defaults, or `skills/wtc-*/SKILL.md` overrides) | **Procedure** — what to do, in order, with the judgement calls named. Links to canon rather than restating it. |
-| `wtc` CLI | **Mechanism** — collection commands and their stable flags. |
+| `taba-*` skills (CLI defaults, or `skills/taba-*/SKILL.md` overrides) | **Procedure** — what to do, in order, with the judgement calls named. Links to canon rather than restating it. |
+| `taba` CLI | **Mechanism** — collection commands and their stable flags. |
 
 A skill that only wraps one command invocation is not worth a file; the value
 is the surrounding judgement (which flag, what to check first, what to do with
@@ -34,13 +34,13 @@ and the skill is the bug.
 | Cursor | `.agents/skills/`, `.cursor/skills/`, plus `.claude/skills/` and `.codex/skills/` for back-compat | each skills root recursively, plus nested project subdirs |
 
 So **two directory names cover all three**: `.claude/skills` and
-`.agents/skills`. `wtc skills render` creates both at the collection root,
+`.agents/skills`. `taba skills render` creates both at the collection root,
 one symlink per skill and the collection entry point:
 
 ```text
 <collection>/AGENTS.md              -> harness/collection-AGENTS.md
-<collection>/.claude/skills/wtc-pr  -> ../../.wtc/skills/wtc-pr        (CLI default)
-<collection>/.agents/skills/wtc-pr  -> ../../.wtc/skills/wtc-pr        (or ../../harness/skills/wtc-pr when overridden)
+<collection>/.claude/skills/taba-pr  -> ../../.wtc/skills/taba-pr        (CLI default)
+<collection>/.agents/skills/taba-pr  -> ../../.wtc/skills/taba-pr        (or ../../harness/skills/taba-pr when overridden)
 <collection>/.grok/hooks/wtc-agent-env.json -> ../../harness/hooks/agent-env.json
 <collection>/.claude/settings.json  -> ../harness/hooks/agent-env.json
 <collection>/.cursor/hooks.json     -> ../harness/hooks/agent-env.json
@@ -49,19 +49,19 @@ one symlink per skill and the collection entry point:
 The hook JSON prepends sibling toolchain bins on PATH for agent shells that
 never activated mise (`instructions/hooks-and-env.md` → Agent shells and PATH).
 `.envrc` and `.env.toolchain` at the collection root are generated, not linked.
-The CLI includes default `wtc-*` skills under generated `.wtc/skills/`. A
+The CLI includes default `taba-*` skills under generated `.wtc/skills/`. A
 complete skill in `harness/skills/<name>/SKILL.md` replaces an embedded default;
 `harness/overlays/skills/<name>/SKILL.md` takes precedence over both. Local
 real directories in the destination skill roots are preserved. See
-`wtc customize` for the override and lifecycle hook contract.
+`taba customize` for the override and lifecycle hook contract.
 
 For a targeted change, put a complete H2 section in
 `harness/overlays/skills/<name>/sections/<short-name>.md`. It replaces the
 matching section of the embedded or harness skill. Run
-`wtc skills diff --changes` to inspect overrides and upstream drift, then
-`wtc skills render --dry-run` to validate the assembled skill. Record the
+`taba skills diff --changes` to inspect overrides and upstream drift, then
+`taba skills render --dry-run` to validate the assembled skill. Record the
 reviewed base digest in the overlay's `.wtc-base.sha256` so a later base
-change stops rendering until the patch is reviewed again. `wtc customize`
+change stops rendering until the patch is reviewed again. `taba customize`
 documents the format.
 
 The same tool installs the collection's **entry point**, `AGENTS.md`: the file
@@ -69,7 +69,7 @@ every one of those CLIs reads on its own when it opens the collection, which
 makes it the one place shared guidance lands without a per-tool rule file. It
 is authored as `harness/collection-AGENTS.md`, named for where it goes — a
 file actually called `AGENTS.md` in the harness would be read as instructions
-for whoever is editing that folder. Its companion `WTC-SCOPE.md` says what the
+for whoever is editing that folder. Its companion `SCOPE.md` says what the
 individual collection is for; see
 [collection-context.md](collection-context.md).
 
@@ -79,7 +79,7 @@ directories are invisible to git and no product repo needs an ignore rule for
 them. Why symlinks and not copies: one authored copy, versioned in this repo;
 collections stay disposable and carry no durable state.
 
-The tool runs at collection creation (`wtc new`, `wtc add-repo`) and
+The tool runs at collection creation (`taba new`, `taba add-repo`) and
 again at catch-up, which is how a collection created before a skill existed
 picks it up.
 
@@ -93,14 +93,14 @@ retiring one collection can never break another's.
 The consequence is an ordering rule. A new skill reaches another collection
 only once that collection's harness worktree has it **in git** — so the
 sequence is merge → catch that worktree up → link, never the other way round.
-`wtc skills render` reports `(none)` rather than inventing links a stale worktree
+`taba skills render` reports `(none)` rather than inventing links a stale worktree
 cannot back.
 
 ```sh
-wtc skills render                        # this collection
-wtc skills render --collection ../billing
-wtc skills render --all --dry-run        # what every collection would get
-wtc skills render --all                  # roll a landed skill out everywhere
+taba skills render                       # this collection
+taba skills render --collection ../billing
+taba skills render --all --dry-run       # what every collection would get
+taba skills render --all                 # roll a landed skill out everywhere
 ```
 
 `--all` re-execs per collection, so each target selects its own CLI pin and
@@ -136,8 +136,8 @@ product repo, which is exactly the coupling this layout avoids.
 3. **The `description` is the entire discovery surface.** All three match on
    it and nothing else before loading the body. Say what the skill does *and*
    when to reach for it, in the words a user would actually type, and name the
-   sibling skill to use instead when there is a near neighbour (`wtc-pr` vs.
-   `wtc-draft-pr`).
+   sibling skill to use instead when there is a near neighbour (`taba-pr` vs.
+   `taba-draft-pr`).
 4. **No CLI-specific interpolation in the body.** `${CLAUDE_SKILL_DIR}` and
    friends are substituted by one CLI only. Reference paths from the
    collection root (`harness/instructions/…`), which is
@@ -149,7 +149,8 @@ product repo, which is exactly the coupling this layout avoids.
    down are the ones with a decision in them — and the point at which the
    decision stops being the agent's (merging, force-pushing, killing a live
    pane).
-7. **Use the `taba-` prefix for new skills; retain existing `wtc-` names.**
+7. **Use the `taba-` prefix for skills.** The CLI still renders the old
+   `wtc-` names as shims while the compat switch is on.
    This groups them in `/`-autocomplete and avoids product skill collisions.
 
 ## Adding one
@@ -157,13 +158,13 @@ product repo, which is exactly the coupling this layout avoids.
 ```bash
 mkdir -p skills/taba-<name>
 $EDITOR skills/taba-<name>/SKILL.md     # frontmatter: name + description
-wtc skills render                   # link it into this collection
+taba skills render                  # link it into this collection
 ```
 
 Then add it to the table in `AGENTS.md`. Other collections pick it up at their
 next catch-up, once the change has merged — or in one pass with
-`wtc skills render --all` after those worktrees are current. Removing a
-skill is the reverse: delete the directory, and `wtc skills render` prunes the
+`taba skills render --all` after those worktrees are current. Removing a
+skill is the reverse: delete the directory, and `taba skills render` prunes the
 dangling links on its next run.
 
 Live reload varies by CLI — Claude Code picks up edits within the session, but

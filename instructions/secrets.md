@@ -4,30 +4,30 @@ Machine-local secrets and per-repo local config live in a single **control
 root** inside the workspace, outside every repo and collection:
 
 ```text
-<workspace-root>/.config/                 # $WTC_CONFIG_ROOT (this is the default)
+<workspace-root>/.config/                 # $TABA_CONFIG_ROOT (this is the default)
   wtc.env                            # workspace-wide tool defaults (not secrets)
   <repo-name>/<repo-relative-path>   # e.g. api/.env,
                                      #      console/.env.local
   certificates/                      # signing material not owned by any repo
 ```
 
-`wtc.env` holds machine-local command defaults so bare `wtc` calls use
+`wtc.env` holds machine-local command defaults so bare `taba` calls use
 this workspace's preferred behavior. CLI flags still win.
 
 | Variable | Default | Effect |
 |---|---|---|
-| `WTC_AGENT_KIND` | `claude` | agent kind `wtc open` starts |
-| `WTC_AGENT_ARGS` | — | args passed to the agent, replacing the built-in defaults |
-| `WTC_LAYOUT` | `auto` | `wide` / `narrow` / `auto` — herdr workspace layout at create time |
-| `WTC_LAYOUT_NARROW_AT` | `140` | session width (cols) below which `auto` picks narrow |
-| `WTC_PANES` | `minimal` | `full` → `wtc open` also opens browse and shell panes |
-| `WTC_STATUS_REPOS` | `no` | `yes` → status shows only the collection table |
-| `WTC_STATUS_WATCH` | `30` | redraw interval while the pane is focused; `0` prints once |
-| `WTC_STATUS_WATCH_BG` | `300` | redraw interval while it is not; `0` uses the focused one always |
-| `WTC_FORGE_CACHE_AGE` | `90` | seconds a PR's forge answer is reused across every status pane |
-| `WTC_STATUS_FOCUS_EVERY` | `10` | ticks (≈seconds) between focus checks while waiting; the check spawns herdr |
-| `WTC_STATUS_NO_CLICK` | `no` | `yes` → no ordinary URL clicks; native status may capture mouse input during refresh for its log |
-| `WTC_TWG_SITE` | — | Atlassian site emitted as `TWG_SITE` into `.env.collection` (→ Tool identity) |
+| `TABA_AGENT_KIND` | `claude` | agent kind `taba open` starts |
+| `TABA_AGENT_ARGS` | — | args passed to the agent, replacing the built-in defaults |
+| `TABA_LAYOUT` | `auto` | `wide` / `narrow` / `auto` — herdr workspace layout at create time |
+| `TABA_LAYOUT_NARROW_AT` | `140` | session width (cols) below which `auto` picks narrow |
+| `TABA_PANES` | `minimal` | `full` → `taba open` also opens browse and shell panes |
+| `TABA_STATUS_REPOS` | `no` | `yes` → status shows only the collection table |
+| `TABA_STATUS_WATCH` | `30` | redraw interval while the pane is focused; `0` prints once |
+| `TABA_STATUS_WATCH_BG` | `300` | redraw interval while it is not; `0` uses the focused one always |
+| `TABA_FORGE_CACHE_AGE` | `90` | seconds a PR's forge answer is reused across every status pane |
+| `TABA_STATUS_FOCUS_EVERY` | `10` | ticks (≈seconds) between focus checks while waiting; the check spawns herdr |
+| `TABA_STATUS_NO_CLICK` | `no` | `yes` → no ordinary URL clicks; native status may capture mouse input during refresh for its log |
+| `TABA_TWG_SITE` | — | Atlassian site emitted as `TWG_SITE` into `.env.collection` (→ Tool identity) |
 | `HARNESS_REVIEW_STRONG` | `claude:opus` | agent:model list for strong-tier review concerns |
 | `HARNESS_REVIEW_STANDARD` | `claude:sonnet` | agent:model list for standard-tier concerns |
 | `HARNESS_REVIEW_FAST` | `claude:haiku` | agent:model list for fast-tier concerns |
@@ -52,7 +52,7 @@ alongside it (see "Collection-scoped secrets"). The rule of thumb: **rotates
 for the workspace → control root; belongs to this piece of work →
 collection-scoped.**
 
-`WTC_CONFIG_ROOT` is exported in every collection's `.env.collection`
+`TABA_CONFIG_ROOT` is exported in every collection's `.env.collection`
 (default `<workspace-root>/.config`). Files are stored at their repo-relative
 path, so linking is mechanical.
 
@@ -60,40 +60,40 @@ path, so linking is mechanical.
 
 The default is `$ROOT/.config`, beside `.bare/` and the collections. All
 collections in that workspace share it; other workspaces get their own root.
-An explicitly set `WTC_CONFIG_ROOT` still wins. Do not hardcode a home-directory
+An explicitly set `TABA_CONFIG_ROOT` still wins. Do not hardcode a home-directory
 fallback when configuring tool identities.
 
 Existing generated environments retain their old root until refreshed. To
-migrate, explicitly set `WTC_CONFIG_ROOT` to the intended workspace's `.config`
-and run `wtc env setup` in the target collection. Existing panes
+migrate, explicitly set `TABA_CONFIG_ROOT` to the intended workspace's `.config`
+and run `taba env setup` in the target collection. Existing panes
 must reload the environment. Existing credentials are not moved or copied.
 
 ## Wiring a worktree
 
-Before linking, inspect file names and scope with `wtc secrets list`. It shows
+Before linking, inspect file names and scope with `taba secrets list`. It shows
 which files in the shared control root are available to collections that check
 out each repository, plus the link or local-override state in this collection.
 It also identifies `.env.collection.local`, whose variables belong only to this
-collection. `wtc secrets list --repo api` narrows the file list; `--json` is
+collection. `taba secrets list --repo api` narrows the file list; `--json` is
 available for tools. The command does not print file contents.
 
-Use `wtc env list` to see variable names from workspace defaults, generated
+Use `taba env list` to see variable names from workspace defaults, generated
 collection environment, and the collection-local override file. It does not
-print values. Bare `wtc env` shows help; `wtc env setup` regenerates the
+print values. Bare `taba env` shows help; `taba env setup` regenerates the
 collection environment when you want to apply configuration changes.
 Both list commands open a scrollable view in an interactive terminal. Rows
 stay within the pane width, and the selected row shows more detail below the
 list. Use arrow keys or `j`/`k` to move and `q` to exit. Pass `--no-tui` for
 a compact one-shot table or `--json` for full metadata.
 
-`wtc secrets link` does it, for every checked-out repo in a collection. The
-`wtc secrets link` links the configured files:
+`taba secrets link` does it, for every checked-out repo in a collection. The
+`taba secrets link` links the configured files:
 
 ```sh
-wtc secrets link                 # this harness worktree's collection
-wtc secrets link --collection ../billing --dry-run
-wtc secrets link --repo api     # what init hooks pass
-wtc secrets link --repo api         # native command
+taba secrets link                # this harness worktree's collection
+taba secrets link --collection ../billing --dry-run
+taba secrets link --repo api    # what init hooks pass
+taba secrets link --repo api        # native command
 ```
 
 Because files are stored at their repo-relative path, the tool needs no
@@ -123,12 +123,12 @@ secret that shows up as untracked means the ignore rule is missing.
 <collection>/.env.collection.local     # 600, seeded empty once, then hand-authored
 ```
 
-Created empty by `wtc env setup` and **never rewritten**, unlike its
+Created empty by `taba env setup` and **never rewritten**, unlike its
 neighbour `.env.collection`, which is regenerated by the CLI — anything
 hand-added *there* is lost (and that file is not chmod'd; its mode follows
 the caller's umask). The collection root is not a
 git repo, so `.env.collection.local` cannot be committed by accident.
-`wtc retire` deletes it with the collection — secrets scoped to this wtc die
+`taba retire` deletes it with the collection — secrets scoped to this taba die
 with it.
 
 `mise.toml` lists it second, so it composes with (and wins over) the generated
@@ -139,7 +139,7 @@ env:
 _.file = [".env.collection", ".env.collection.local"]
 ```
 
-Without mise (including `wtc open`, which injects both into herdr):
+Without mise (including `taba open`, which injects both into herdr):
 `set -a; . ./.env.collection; . ./.env.collection.local; set +a`.
 
 Two limits worth knowing before reaching for it:
@@ -149,7 +149,7 @@ Two limits worth knowing before reaching for it:
 - **It holds variables, not files.** A per-collection secret *file* — a
   certificate, or a config the app reads directly — has no tier yet; the shape
   would be a `collections/<name>/<repo>/<path>` overlay that
-  `wtc secrets link` walks after the shared tier. Deliberately unbuilt until
+  `taba secrets link` walks after the shared tier. Deliberately unbuilt until
   something needs it, because a whole-file override forces the collection copy
   to duplicate everything else in that file — the rotation problem the shared
   tier exists to avoid.
@@ -179,8 +179,8 @@ location, so the fix is to give this workspace its own store. `twg` needs a
 different lever:
 
 ```sh
-GH_CONFIG_DIR=$WTC_CONFIG_ROOT/gh
-JIRA_CONFIG_FILE=$WTC_CONFIG_ROOT/jira/.config.yml
+GH_CONFIG_DIR=$TABA_CONFIG_ROOT/gh
+JIRA_CONFIG_FILE=$TABA_CONFIG_ROOT/jira/.config.yml
 TWG_SITE=<your-site-prefix>
 ```
 
@@ -198,15 +198,15 @@ documents for the purpose.
 
 ### Opt-in by presence
 
-`wtc env setup` emits each variable **only when the store it names
+`taba env setup` emits each variable **only when the store it names
 already exists**, so a workspace that never opts in keeps the machine default
 and nothing changes:
 
 | Variable | Emitted when |
 |---|---|
-| `GH_CONFIG_DIR` | `$WTC_CONFIG_ROOT/gh/` is a directory |
-| `JIRA_CONFIG_FILE` | `$WTC_CONFIG_ROOT/jira/` is a directory |
-| `TWG_SITE` | `WTC_TWG_SITE` is set — in `wtc.env`, or in the generating environment |
+| `GH_CONFIG_DIR` | `$TABA_CONFIG_ROOT/gh/` is a directory |
+| `JIRA_CONFIG_FILE` | `$TABA_CONFIG_ROOT/jira/` is a directory |
+| `TWG_SITE` | `TABA_TWG_SITE` is set — in `wtc.env`, or in the generating environment |
 
 That condition is deliberate. Emitting `GH_CONFIG_DIR` unconditionally would
 point `gh` at an empty directory and log you out inside every collection
@@ -215,8 +215,8 @@ do that. Turning it on:
 
 ```sh
 cd <collection>                        # collection root, where .env.collection lives
-mkdir -p "$WTC_CONFIG_ROOT"/gh         # creating the store IS the opt-in
-wtc env setup           # regenerate — GH_CONFIG_DIR now appears
+mkdir -p "$TABA_CONFIG_ROOT"/gh         # creating the store IS the opt-in
+taba env setup          # regenerate — GH_CONFIG_DIR now appears
 ```
 
 Then re-enter the collection (or reopen the herdr workspace) so the new
@@ -229,15 +229,15 @@ gh auth login                          # populates the scoped store
 gh auth status                         # confirm the identity
 ```
 
-Turning it back off is `rm -rf "$WTC_CONFIG_ROOT"/gh` (the keychain entry
-survives) followed by `wtc env setup`.
+Turning it back off is `rm -rf "$TABA_CONFIG_ROOT"/gh` (the keychain entry
+survives) followed by `taba env setup`.
 
 `twg` has no store to create — its lever is a site name rather than a config
 location, so setting it once in the control root is the opt-in:
 
 ```sh
-echo 'WTC_TWG_SITE=<your-site-prefix>' >> "$WTC_CONFIG_ROOT"/wtc.env
-wtc env setup --all     # TWG_SITE now appears in every collection
+echo 'TABA_TWG_SITE=<your-site-prefix>' >> "$TABA_CONFIG_ROOT"/wtc.env
+taba env setup --all    # TWG_SITE now appears in every collection
 ```
 
 ### Where the variables actually reach
@@ -246,16 +246,16 @@ Not "everywhere", and the difference bites:
 
 | Context | Gets it? | How |
 |---|---|---|
-| herdr panes | yes | `wtc open` injects every line as `--env` **at workspace creation** |
+| herdr panes | yes | `taba open` injects every line as `--env` **at workspace creation** |
 | `mise run` / `mise exec` | yes | `mise.toml` lists `.env.collection` in `[env] _.file` |
 | A plain shell in a collection | **only with `mise activate`** in your shell rc | otherwise `cd` alone exports nothing |
-| A collection created before the variable existed | **no, until refreshed** | `wtc env setup` |
+| A collection created before the variable existed | **no, until refreshed** | `taba env setup` |
 
 - **An already-open herdr pane keeps the environment it started with.**
-  `wtc open` skips the env block when it reuses an existing workspace, so
+  `taba open` skips the env block when it reuses an existing workspace, so
   re-running it refreshes nothing. Close and reopen the workspace.
-- **Existing collections stay stale until refreshed.** `wtc new` generates
-  the file for new collections; `wtc env setup` applies generator changes to
+- **Existing collections stay stale until refreshed.** `taba new` generates
+  the file for new collections; `taba env setup` applies generator changes to
   an existing collection. Catch-up runs the same native environment action.
 
 Check where you actually stand with `echo "$GH_CONFIG_DIR"` — empty means
@@ -275,7 +275,7 @@ either you have not opted in or one of the rows above is not satisfied, and
   cleartext** into the file `JIRA_CONFIG_FILE` names. Scoping it stops that
   token being shared with unrelated projects; it does not stop it being
   plaintext on disk. So create that one restricted and keep it that way —
-  `mkdir -m 700 -p "$WTC_CONFIG_ROOT"/jira`. Nothing in the tools enforces
+  `mkdir -m 700 -p "$TABA_CONFIG_ROOT"/jira`. Nothing in the tools enforces
   the mode; the directory is the opt-in, and how you create it is the only
   moment you get to set it.
 - **It is opt-out by absence, not by default.** A shell outside any collection
@@ -323,4 +323,4 @@ reviewable without listing a directory full of credentials. The shape:
 
 Two things earn their place in that table beyond the path: who consumes the
 file, and whether it is prod-capable. The second is what rule 3 keys off, and
-what `wtc secrets link` refuses to link without an explicit flag.
+what `taba secrets link` refuses to link without an explicit flag.

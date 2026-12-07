@@ -22,22 +22,22 @@ you are in a collection; the collection root is `..`.
 
 ## Tool scope
 
-`wtc` commands act on **this** collection when no wider scope is given.
+`taba` commands act on **this** collection when no wider scope is given.
 Widening is explicit: use a collection name, `--collection`, or `--all` where
 that command supports it.
 
 | Tool | Bare run | Wider |
 |---|---|---|
-| `wtc status` | this collection | `--all`, `<collection>` |
-| `wtc open` | this collection's workspace | `--all`, `<collection> …` |
-| `wtc browse` | this collection in nvim | `<collection>` |
-| `wtc add-repo` | this collection | `--collection <name>` |
-| `wtc skills render`, `wtc secrets link`, `wtc registry refresh` | this collection | `--collection <name>`; `wtc skills render --all` |
+| `taba status` | this collection | `--all`, `<collection>` |
+| `taba open` | this collection's workspace | `--all`, `<collection> …` |
+| `taba browse` | this collection in nvim | `<collection>` |
+| `taba add-repo` | this collection | `--collection <name>` |
+| `taba skills render`, `taba secrets link`, `taba registry refresh` | this collection | `--collection <name>`; `taba skills render --all` |
 
-`wtc new` creates a collection. `wtc retire <collection>` removes one after
+`taba new` creates a collection. `taba retire <collection>` removes one after
 checking for durable work; self-retirement delegates cleanup to another process.
 
-A default you want changed on this machine belongs in `$WTC_CONFIG_ROOT/wtc.env`
+A default you want changed on this machine belongs in `$TABA_CONFIG_ROOT/wtc.env`
 ([secrets.md](secrets.md)), not in flags you have to remember every time.
 
 ## The two files at the root
@@ -45,21 +45,21 @@ A default you want changed on this machine belongs in `$WTC_CONFIG_ROOT/wtc.env`
 | File | Kind | Says |
 |---|---|---|
 | `AGENTS.md` | symlink to `harness/collection-AGENTS.md`, versioned | What a collection is, stay inside it, where the instructions live, that nothing durable lives in this folder |
-| `WTC-SCOPE.md` | local copy of `harness/collection-SCOPE.md`, ephemeral | What **this** collection is for: the task, the repos in it, what is deliberately out |
+| `SCOPE.md` | local copy of `harness/collection-SCOPE.md`, ephemeral | What **this** collection is for: the task, the repos in it, what is deliberately out |
 
 `AGENTS.md` is the only file an agent reads by itself when it opens the
 collection root, which is why the shared guidance lives there rather than in a
 per-tool rule file. It is linked, so a catch-up updates it everywhere.
 
-`WTC-SCOPE.md` is seeded — by `wtc new`, or by `/wtc-start` on a
-collection that predates it (`wtc skills render --seed-scope`) — and then
+`SCOPE.md` is seeded — by `taba new`, or by `/taba-start` on a
+collection that predates it (`taba skills render --seed-scope`) — and then
 filled from `HANDOFF.md` as that note is consumed. It is never linked and
 never overwritten: it is this collection's own answer, and it dies with the
 folder.
 
 **Widening the scope is a deliberate edit.** Pulling in another repo
-(`wtc add-repo`) or taking on an area the scope file does not mention means
-saying so in `WTC-SCOPE.md` first. A collection whose scope file no longer
+(`taba add-repo`) or taking on an area the scope file does not mention means
+saying so in `SCOPE.md` first. A collection whose scope file no longer
 describes it has quietly become two tasks, which is how work leaks into a
 collection sibling.
 
@@ -79,7 +79,7 @@ Once detected:
 - **Harness instructions** (workspace pattern, workflows, catch-up):
   `../harness/AGENTS.md` and `../harness/instructions/`.
 - **Collection env**: `../.env.collection` holds shared variables —
-  `WTC_COLLECTION`, `WTC_AGENT_NAME`, `COLLECTION_PORT_BASE`, and
+  `TABA_COLLECTION`, `TABA_AGENT_NAME`, `COLLECTION_PORT_BASE`, and
   `<REPO>_PORT` for serving repos (e.g. `API_PORT`). mise-activated shells
   inherit it automatically via the collection-root `mise.toml`; otherwise
   `set -a; . ../.env.collection; set +a`. Details and the init/teardown hook
@@ -101,7 +101,7 @@ Copy-paste (adjust nothing):
 ## Worktree collection
 
 If `../harness/AGENTS.md` exists, this checkout is part of a worktree
-collection (wtc): sibling repos are at `../<repo-name>`, and multi-repo
+collection (taba): sibling repos are at `../<repo-name>`, and multi-repo
 conventions live in `../harness/AGENTS.md` (repo: <org>/agent-harness)
 — including the rule that durable state lives in git, not in sessions, and
 that a `../HANDOFF.md` launch note is consumed and deleted. Cross-repo work

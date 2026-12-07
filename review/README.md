@@ -6,7 +6,7 @@ The authoring thread reads that comment, fixes or answers, resolves the inline
 threads, pushes, and runs another round — in the same session, without a
 separate ask. The same mechanism is meant to run on a server later: nothing
 here depends on an interactive session, a collection, or a particular forge
-beyond `wtc review post` / `wtc review status`.
+beyond `taba review post` / `taba review status`.
 
 The concerns shipped in this tree are generic: no organisation, repo, or
 product names. A deployment adds its own in `concerns.d/`; a repo adds its
@@ -16,13 +16,13 @@ own under `.review/concerns/`.
 
 | Piece | Role |
 |---|---|
-| `wtc-local-review` skill | main-thread procedure: bundle → run → read → post → fix → resolve inline threads → re-run |
-| `wtc review bundle` | builds a review bundle (diff, PR text, concerns, downstream snapshots, prior rounds) |
-| `wtc review run` | fans out one headless agent per concern, then one lead pass; writes `summary.md` + `verdict` + per-run stats; `--post` runs the comment lifecycle |
-| `wtc review post` | creates or updates the bundle's one summary comment (bb or gh): `--progress`, final summary, `--failed`; a summary post also adds inline comments |
-| `wtc review resolve` | replies to and resolves the bundle's inline threads (not the summary comment) |
-| `wtc review status` | reads the latest review comment on a PR: `current|stale|none` + verdict (incl. `pending` / `error`) |
-| `wtc review ready` | the gate: undrafts only when the review is current and its verdict is `pass` or `pass-with-notes` |
+| `taba-local-review` skill | main-thread procedure: bundle → run → read → post → fix → resolve inline threads → re-run |
+| `taba review bundle` | builds a review bundle (diff, PR text, concerns, downstream snapshots, prior rounds) |
+| `taba review run` | fans out one headless agent per concern, then one lead pass; writes `summary.md` + `verdict` + per-run stats; `--post` runs the comment lifecycle |
+| `taba review post` | creates or updates the bundle's one summary comment (bb or gh): `--progress`, final summary, `--failed`; a summary post also adds inline comments |
+| `taba review resolve` | replies to and resolves the bundle's inline threads (not the summary comment) |
+| `taba review status` | reads the latest review comment on a PR: `current|stale|none` + verdict (incl. `pending` / `error`) |
+| `taba review ready` | the gate: undrafts only when the review is current and its verdict is `pass` or `pass-with-notes` |
 | `prompts/concern.md` | prompt for one concern run |
 | `prompts/lead.md` | prompt for the aggregation run |
 | `concerns/*.md` | generic concerns (always shipped) |
@@ -33,7 +33,7 @@ The reviewer is **not** a skill. A reviewer run is a fresh process told by its
 prompt what it is; it never delegates to another harness, so there is no mode
 detection and no recursion.
 
-Agents must use `wtc review ready` for undrafting; that command enforces the
+Agents must use `taba review ready` for undrafting; that command enforces the
 current-review check. A shell hook cannot reliably police arbitrary commands
 that invoke a forge CLI, so the review procedure is an agent instruction.
 
@@ -69,7 +69,7 @@ them. Empty model means the agent's own default. The runner tries the list in
 order and moves to the next spec only when the output says the run stopped for
 a token, session, or rate limit. Any other failure stops there.
 
-| Variable (`$WTC_CONFIG_ROOT/wtc.env`) | Default | Used for |
+| Variable (`$TABA_CONFIG_ROOT/wtc.env`) | Default | Used for |
 |---|---|---|
 | `HARNESS_REVIEW_STRONG` | `claude:opus` | `tier: strong` concerns |
 | `HARNESS_REVIEW_STANDARD` | `claude:sonnet` | `tier: standard` |
@@ -81,7 +81,7 @@ a token, session, or rate limit. Any other failure stops there.
 
 Example: `HARNESS_REVIEW_STRONG=grok:,codex:,claude:opus` tries grok, then
 codex, then claude opus, and only moves on when that run hits a limit.
-`wtc review run --strong grok: --lead codex:` overrides one run. Concerns and
+`taba review run --strong grok: --lead codex:` overrides one run. Concerns and
 the lead are separate lists, so a machine can run the concerns on one agent
 and the final pass on another. Each machine sets the list for the CLIs it
 actually has; an entry whose binary is missing fails that run.
@@ -92,8 +92,8 @@ Supported agents: `claude` (`claude -p --output-format json --model M`),
 output for stats and keeps the human text (claude: `.result`; codex: the
 agent messages; grok: `.text`) in `run.log` and, on a failed run, in
 `findings/<id>.raw`.
-`WTC_REVIEW_AGENT_CMD` replaces the launcher entirely (tests, servers): it is
-run as `$WTC_REVIEW_AGENT_CMD <agent> <model> <prompt-file> <cwd>`. The runner
+`TABA_REVIEW_AGENT_CMD` replaces the launcher entirely (tests, servers): it is
+run as `$TABA_REVIEW_AGENT_CMD <agent> <model> <prompt-file> <cwd>`. The runner
 sets `WTC_REVIEW_STATS_FILE` (= `<bundle>/stats/<id>.json`); the command may
 write its own stats JSON there (fields below). Missing stats mean seconds only.
 
@@ -133,12 +133,12 @@ stats/<id>.json     per agent run (concerns and `lead`), written by the runner:
                     {agent, model, seconds, input_tokens, output_tokens,
                      cache_read_tokens, cache_write_tokens, cost_usd|null,
                      turns|null, status: ok|error|timeout|skipped}
-summary.md          lead output + `### Run stats` + status line (assembled by wtc review run)
+summary.md          lead output + `### Run stats` + status line (assembled by taba review run)
 verdict             one word: pass | pass-with-notes | changes-requested
-comment.id          id of the bundle's summary comment (written by wtc review post)
+comment.id          id of the bundle's summary comment (written by taba review post)
 inline-comments.json  one row per inline thread: key, concern, file, line, severity,
-                    title, id, url, error, resolved (written by wtc review post /
-                    wtc review resolve)
+                    title, id, url, error, resolved (written by taba review post /
+                    taba review resolve)
 .inline/            bodies of the inline comments, for the poster
 progress.md         the last "in progress" body; failed.md the last "failed" body
 lead.spec           the lead's agent:model for this run
@@ -148,7 +148,7 @@ run.log             launcher output, for debugging
 `downstream` comes from the registry: `downstream: <repo> [<repo>…]` on a repo
 entry in `.harness-repos.yml` names the repos that consume it. Snapshots are
 read-only exports, not worktrees — nothing to clean up in the git owners.
-For a public or unknown-audience PR, `wtc review bundle --public` omits
+For a public or unknown-audience PR, `taba review bundle --public` omits
 upstream/downstream snapshots and related PR patches. Inspect the bundle
 before an external review run, then inspect the generated summary and inline
 comment bodies before posting them.
@@ -201,13 +201,13 @@ under a **Gate record** heading, the line the tools parse:
 `wtc-review v1 head=<sha40> verdict=<verdict> blockers=<n> round=<k> lead=<agent:model>`
 ```
 
-`head=` is 12 to 40 hex chars; tools write the full 40. `wtc review status` finds
+`head=` is 12 to 40 hex chars; tools write the full 40. `taba review status` finds
 the newest comment with that line: `current` when the PR's head (a 12+ char id
 from the forge) is a prefix of `head=` (never the other way round, never
 shorter than 12), else `stale`; `none` if there is no such comment.
-`wtc review post` also writes a local receipt keyed by forge, repository, PR,
+`taba review post` also writes a local receipt keyed by forge, repository, PR,
 head, comment id and verdict under `<collection>/.wtc-review-posted/`.
-`wtc review status --trusted-local` requires that receipt and reports
+`taba review status --trusted-local` requires that receipt and reports
 `untrusted` when the newest status comment lacks it. The ready gate uses this
 mode, so another commenter cannot satisfy it by copying a status line.
 The receipt is collection-local; a different machine needs its own review
@@ -215,7 +215,7 @@ bundle and post before its ready gate can pass.
 
 ### Comment lifecycle (one comment per bundle)
 
-`wtc review run <dir> --post` (the skill's default flow):
+`taba review run <dir> --post` (the skill's default flow):
 
 1. **before** any agent starts: `⏳ **Local review: in progress**` — round, head
    (7 chars), concerns with tier and agent list, start time — ending in the
@@ -236,11 +236,11 @@ bundle and post before its ready gate can pass.
 3. **on failure**: the same comment becomes `❌ **Local review: failed**` with the
    reason and the redacted tail of `run.log`, status line `verdict=error`.
 
-`wtc review post <dir>` creates when there is no `comment.id`, else updates
+`taba review post <dir>` creates when there is no `comment.id`, else updates
 (Bitbucket: REST `PUT …/comments/<id>` with the bb credentials, fallback
 `bb pr comments edit`; GitHub: `gh api -X PATCH …/issues/comments/<id>`).
-`wtc review post <dir> --progress` posts only the progress comment.
-`WTC_REVIEW_NO_API=1` forces the CLI fallback (tests, no REST credentials).
+`taba review post <dir> --progress` posts only the progress comment.
+`TABA_REVIEW_NO_API=1` forces the CLI fallback (tests, no REST credentials).
 
 ### Inline comments
 
@@ -259,7 +259,7 @@ in `inline-comments.json` with an id, or whose key already appears in
 the summary comment still stands, and the row keeps `error` and an empty id
 so a later summary post retries it.
 
-`wtc review resolve <bundle> [--reply TEXT] [--file PATH --line N]`
+`taba review resolve <bundle> [--reply TEXT] [--file PATH --line N]`
 replies (optional) and resolves those threads. It does not resolve the
 summary comment. The authoring thread does this after fixing or answering,
 then pushes and starts another round. Undrafting stays a separate, explicit
@@ -270,7 +270,7 @@ its key to avoid posting the same finding again.
 
 `pending` and `error` exist only in the status line: a lead never writes them
 and they never open the gate. If the newest status comment is `pending`, that
-is what `wtc review status` reports, even when an older review of the same head
+is what `taba review status` reports, even when an older review of the same head
 was complete — a run is in flight.
 
 ### Run stats
@@ -283,7 +283,7 @@ cost); grok reports usage and cost on its JSON result; anything unknown shows `-
 
 ## Gate
 
-`wtc review ready <n>` undrafts only when `wtc review status` reports
+`taba review ready <n>` undrafts only when `taba review status` reports
 `current`, zero open blockers, and a verdict of `pass` or `pass-with-notes` — `changes-requested`,
 `pending` (a run is in flight) and `error` (it failed) stay closed. Anything else needs
 `--user-authorized "<the user's words>"`.

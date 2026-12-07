@@ -1,6 +1,6 @@
 # You are in a worktree collection
 
-This directory is one **wtc** — a worktree collection: several repos checked
+This directory is one **taba collection** — a worktree collection: several repos checked
 out side by side for **one task**, plus `harness/`, which carries the tooling
 and the instructions.
 
@@ -15,10 +15,10 @@ a branch.
   <other-collection>/        a COLLECTION SIBLING: someone else's task
   <this-collection>/         the COLLECTION ROOT — you are here
     AGENTS.md                this file (linked from harness/collection-AGENTS.md)
-    WTC-SCOPE.md             what THIS collection is for — read it next
+    SCOPE.md                 what THIS collection is for — read it next
     harness/                 tools, instructions, skills
     <repo>/                  REPO SIBLINGS: worktrees in scope for this task
-    HANDOFF.md               only on a fresh collection — /wtc-start, then gone
+    HANDOFF.md               only on a fresh collection — /taba-start, then gone
 ```
 
 Four words, because two of them get confused: the **workspace root** holds
@@ -35,9 +35,10 @@ also applies to delegated agents and to explanations of a privacy cleanup.
 
 ## Read in this order
 
-1. **`WTC-SCOPE.md`** — the task, the repos that belong to it, what is
-   deliberately out. If it is missing, the collection has not been started
-   yet: run `/wtc-start`.
+1. **`SCOPE.md`** — the task, the repos that belong to it, what is
+   deliberately out. An older collection still calls it `WTC-SCOPE.md`;
+   `mv WTC-SCOPE.md SCOPE.md` renames it. If neither exists, the collection
+   has not been started yet: run `/taba-start`.
 2. **`harness/AGENTS.md`** if this harness has one — the domain rules for your
    project. Then each sibling's own `AGENTS.md`: branch policy and commit
    restrictions are per repo.
@@ -49,7 +50,7 @@ When the user asks “you are a coordinator; get going” or otherwise explicitl
 assigns coordination, use `taba-coordinate` and read
 `harness/roles/coordinator.md`. That role works for any agent client; clients
 without skill discovery read the same Markdown directly. The collection's
-`WTC-SCOPE.md` supplies the current objective, authority, holds and continuation
+`SCOPE.md` supplies the current objective, authority, holds and continuation
 pointers. A role invocation does not revive completed tasks or grant new merge,
 release or retirement authority. Other sessions remain ordinary task sessions.
 
@@ -71,7 +72,7 @@ acting there is not, unless the user **explicitly** names that collection and
 asks you to act in it.
 
 Do not "also fix" a collection sibling for convenience. The `.bare/` owners and
-`$WTC_CONFIG_ROOT` are shared infrastructure, not another collection — reading
+`$TABA_CONFIG_ROOT` are shared infrastructure, not another collection — reading
 and fetching there is normal. Tools that span collections (`--all` sweeps,
 `retire <other>`, a new branch-off) run only when the user asked for that
 explicitly. Full rule: `harness/instructions/collection-context.md`.
@@ -79,15 +80,15 @@ explicitly. Full rule: `harness/instructions/collection-context.md`.
 ## Skills, config, secrets — the short version
 
 - **Skills** are the procedures for recurring collection actions —
-  `/wtc-status`, `/wtc-open`, `/wtc-catch-up`, `/wtc-pr`, `/wtc-add-repo`,
-  `/wtc-retire`, and `/wtc-start` on a fresh one. Generic procedures ship
-  with the CLI; harness overrides, if any, live in `harness/skills/`. `wtc skills render`
+  `/taba-status`, `/taba-open`, `/taba-catch-up`, `/taba-pr`, `/taba-add-repo`,
+  `/taba-retire`, and `/taba-start` on a fresh one. Generic procedures ship
+  with the CLI; harness overrides, if any, live in `harness/skills/`. `taba skills render`
   exposes them at this root. Prefer a skill when one exists.
 - **MCP servers** are declared once in `harness/.mcp-servers.yml` and
   rendered into `.mcp.json`, `.cursor/mcp.json` and `.codex/config.toml` at
-  this root by `wtc mcp render`. The rendered files name credentials and never
+  this root by `taba mcp render`. The rendered files name credentials and never
   hold one; the values come from the collection env.
-- **Config** is `.env.collection` (generated: ports, `$WTC_CONFIG_ROOT`) plus
+- **Config** is `.env.collection` (generated: ports, `$TABA_CONFIG_ROOT`) plus
   `.env.collection.local` (yours, never regenerated, dies with the
   collection). herdr panes and mise load both, so a tool run from a pane
   already has them.
@@ -96,43 +97,43 @@ explicitly. Full rule: `harness/instructions/collection-context.md`.
   `mise where ruby` — a PreToolUse hook and `.envrc` prepend sibling bins;
   herdr passes the cached path for those surfaces so `/usr/bin/env ruby` cannot fall
   through to macOS system Ruby. If `ruby -v` still shows 2.6, once:
-  `eval "$(wtc agent-env)"`. Grok project hooks need `/hooks-trust`
+  `eval "$(taba agent-env)"`. Grok project hooks need `/hooks-trust`
   the first time you open a collection.
 - **Secrets** are never in git and never committed. One canonical copy lives
-  in the control root at `$WTC_CONFIG_ROOT/<repo>/<repo-relative-path>` and is
-  **symlinked** into the worktrees by `wtc secrets link`, so a
+  in the control root at `$TABA_CONFIG_ROOT/<repo>/<repo-relative-path>` and is
+  **symlinked** into the worktrees by `taba secrets link`, so a
   rotated credential is current everywhere at once.
 
 Details in `harness/instructions/` — secrets.md, hooks-and-env.md, skills.md.
 
 ## Follow the work this session owns
 
-After opening or advancing a review-ready PR, use `/wtc-follow` on relevant
+After opening or advancing a review-ready PR, use `/taba-follow` on relevant
 status/check/review updates and when resuming this task. Carry owned work
 through review, main builds and required delivery steps, preparing human
 checkpoints before actions that still need authorization. Reuse fresh status
-snapshots instead of repeatedly querying every PR. `/wtc-catch-up` brings
-outside changes in; `/wtc-follow` carries this session's work to its outcome.
+snapshots instead of repeatedly querying every PR. `/taba-catch-up` brings
+outside changes in; `/taba-follow` carries this session's work to its outcome.
 A status-only request remains read-only. Procedure and resumption limits:
-the `wtc-follow` skill.
+the `taba-follow` skill.
 
 ## A draft PR is not ready until it has been reviewed
 
-`/wtc-local-review` bundles the diff and runs a separate headless review.
-The summary it posts is what `wtc review ready` reads before undrafting.
+`/taba-local-review` bundles the diff and runs a separate headless review.
+The summary it posts is what `taba review ready` reads before undrafting.
 Contract: `harness/review/README.md`.
 
 ## Widening the scope is a decision
 
 Needing another repo, another system, another service is normal — doing it
-silently is not. Bring the repo in with `wtc add-repo` and write
-down in `WTC-SCOPE.md` why it is here. A collection whose scope file no longer
+silently is not. Bring the repo in with `taba add-repo` and write
+down in `SCOPE.md` why it is here. A collection whose scope file no longer
 describes it has stopped being one task.
 
 ## Nothing durable lives in this folder
 
-`WTC-SCOPE.md`, `HANDOFF.md`, `.env.collection.local` are local and disposable
-— `wtc retire` deletes the whole directory when the work lands, and that must
+`SCOPE.md`, `HANDOFF.md`, `.env.collection.local` are local and disposable
+— `taba retire` deletes the whole directory when the work lands, and that must
 cost nothing. Durable state goes to **git and the forge**: commits and branches
 in the repo siblings, PRs, and the issue that the branch name points at.
 

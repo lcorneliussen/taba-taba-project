@@ -15,7 +15,7 @@ Day-to-day geometry after this: `instructions/worktree-workspace.md`.
     …                             # others clone on demand
   main/                           # first collection — day-to-day tip
     AGENTS.md                     # entry point -> harness/collection-AGENTS.md
-    WTC-SCOPE.md                  # what this collection is for
+    SCOPE.md                      # what this collection is for
     harness/                      # agent-harness worktree
     <repo>/                       # siblings, added when you need them
 ```
@@ -24,8 +24,8 @@ Day-to-day geometry after this: `instructions/worktree-workspace.md`.
 
 ## Dependencies
 
-Install `wtc` from a [published CLI release](https://github.com/lcorneliussen/taba/releases)
-before creating the first collection. After `wtc env setup` generates
+Install `taba` from a [published CLI release](https://github.com/lcorneliussen/taba/releases)
+before creating the first collection. After `taba env setup` generates
 `mise.toml`, `mise install` provides the checked-in pinned version.
 
 ### Required
@@ -33,14 +33,14 @@ before creating the first collection. After `wtc env setup` generates
 | Tool | Why |
 |---|---|
 | **git** | Bares, worktrees, everything |
-| **`wtc` CLI** | Collection creation, environment, skills, and status |
+| **`taba` CLI** | Collection creation, environment, skills, and status |
 | **Python 3** (`python3`) | Read and safely quote generated collection environment values |
 | **Forge SSH** | Clone from `git@github.com:<org>/…` |
-| **`gh`** | Auth check, PR review wtcs (`--pr`), `wtc-status` PR cells, `wtc-pr` |
+| **`gh`** | Auth check, PR review collections (`--pr`), `taba-status` PR cells, `taba-pr` |
 
 ```bash
 git --version
-wtc --version
+taba --version
 python3 --version
 gh auth status --hostname github.com
 ```
@@ -52,9 +52,9 @@ whichever product repos you will add).
 
 | Tool | Why | Without it |
 |---|---|---|
-| **herdr** | One session, one workspace per wtc; `wtc open`, status pane | Open collections as ordinary folders / terminals |
-| **neovim** + [LazyVim](https://www.lazyvim.org/) | `wtc browse` — file tree + multi-repo change index | VS Code / Cursor on the collection root, or a JetBrains IDE per sibling |
-| **mise** | Loads `.env.collection` (ports, `WTC_CONFIG_ROOT`) | Export those by hand |
+| **herdr** | One session, one workspace per collection; `taba open`, status pane | Open collections as ordinary folders / terminals |
+| **neovim** + [LazyVim](https://www.lazyvim.org/) | `taba browse` — file tree + multi-repo change index | VS Code / Cursor on the collection root, or a JetBrains IDE per sibling |
+| **mise** | Loads `.env.collection` (ports, `TABA_CONFIG_ROOT`) | Export those by hand |
 
 ### Optional
 
@@ -99,7 +99,7 @@ tree.
 
 ## 2. First collection
 
-The first harness worktree is added by hand so `wtc` can read its registry. `main/` is the day-to-day tip collection.
+The first harness worktree is added by hand so `taba` can read its registry. `main/` is the day-to-day tip collection.
 
 ```bash
 git --git-dir=.bare/agent-harness.git worktree add --detach \
@@ -125,27 +125,27 @@ repositories:
 One block per repo as you adopt it: `default_ref:` wherever the tip is not
 `origin/main`, and `port_offset:` for anything that serves a port (the
 collection env turns those into `<REPO>_PORT`). The name has to match the
-bare in `.bare/`; if you renamed your fork, set `WTC_HARNESS_REPO` to it.
+bare in `.bare/`; if you renamed your fork, set `TABA_HARNESS_REPO` to it.
 Commit it — it is the one file in this fork that is genuinely yours. Then run
-`wtc registry refresh` to generate the local registry from the bare owners.
+`taba registry refresh` to generate the local registry from the bare owners.
 
 Now finish wiring the collection:
 
 ```bash
-wtc env setup                # .env.collection + mise.toml
-wtc skills render --seed-scope   # AGENTS.md entry point, skills, WTC-SCOPE.md
+taba env setup               # .env.collection + mise.toml
+taba skills render --seed-scope  # AGENTS.md entry point, skills, SCOPE.md
 ```
 
-To use a released `wtc` CLI, commit its exact version (without the `v` tag
-prefix) in `harness/.wtc-cli-version`, then run `wtc env setup` and
+To use a released `taba` CLI, commit its exact version (without the `v` tag
+prefix) in `harness/.taba-version`, then run `taba env setup` and
 `mise install` from the collection root. The refresh generates the CLI tool
 entry in the collection-root `mise.toml`, inherited by every sibling. Upgrade
 the checked-in version file to change the pin; edits to generated `mise.toml`
 are replaced on the next refresh. Use the installed CLI directly for collection operations.
 
-`wtc new` does both for every collection it creates; this first one is
+`taba new` does both for every collection it creates; this first one is
 by hand because the tools only exist once their own worktree does. Without
-them the collection has no ports, no `WTC_CONFIG_ROOT`, and no `AGENTS.md`
+them the collection has no ports, no `TABA_CONFIG_ROOT`, and no `AGENTS.md`
 for an agent opened at the collection root to read.
 
 Worktrees rest **detached at the tip**. A branch is created at the first
@@ -155,8 +155,8 @@ commit (`git switch -c <issue-id>-<slug>`), not now.
 
 ```bash
 # still from main/harness — collection name is the folder next to harness/
-wtc add-repo --collection main api
-wtc add-repo --collection main api console
+taba add-repo --collection main api
+taba add-repo --collection main api console
 ```
 
 Missing bares are cloned from the forge on demand. A repo added only for
@@ -165,18 +165,18 @@ context never needs a branch.
 A *new* collection for a task, issue, or PR:
 
 ```bash
-wtc new fix-login-flow api
-wtc new --issue api-foh7 paging-clamp
-wtc new --tracker PROJ-123 rate-limits api
-wtc new --pr api#41
+taba new fix-login-flow api
+taba new --issue api-foh7 paging-clamp
+taba new --tracker PROJ-123 rate-limits api
+taba new --pr api#41
 ```
 
 ## 4. Open it
 
 ```bash
-wtc open            # this collection, in herdr (if installed)
-wtc browse          # LazyVim on the collection
-wtc status --no-watch          # branches, PRs, dirty trees
+taba open           # this collection, in herdr (if installed)
+taba browse         # LazyVim on the collection
+taba status --no-watch         # branches, PRs, dirty trees
 ```
 
 Or open the collection root (`main/`) in an editor. Agents should be
@@ -197,8 +197,8 @@ workspace its own store instead, keyed off the control root:
 ```bash
 cd ..                                     # the collection root; mise loads .env.collection here
                                           # (no mise? set -a; . ./.env.collection; set +a)
-mkdir -p "${WTC_CONFIG_ROOT:?load the collection environment first}"/gh
-wtc env setup              # emits GH_CONFIG_DIR now that it exists
+mkdir -p "${TABA_CONFIG_ROOT:?load the collection environment first}"/gh
+taba env setup             # emits GH_CONFIG_DIR now that it exists
 set -a; . ./.env.collection; set +a       # reload so GH_CONFIG_DIR reaches this shell
 gh auth login                             # writes into the scoped store
 gh auth status                            # confirm the identity is this workspace's
@@ -210,7 +210,7 @@ scoped `jira-cli` token is still plaintext on disk) are in
 before you turn it on:
 
 - **It is opt-in by presence.** The generator emits `GH_CONFIG_DIR` only
-  once `$WTC_CONFIG_ROOT/gh` exists, so a workspace that never creates
+  once `$TABA_CONFIG_ROOT/gh` exists, so a workspace that never creates
   the directory keeps the machine default. Nothing breaks by doing
   nothing.
 - **Turning it on logs you out inside collections until you re-auth.**
@@ -218,7 +218,7 @@ before you turn it on:
   whole cost; outside any collection the machine-global store is still
   what answers.
 
-Agents running `wtc-catch-up` on a collection created before this
+Agents running `taba-catch-up` on a collection created before this
 existed will offer the same choice, since that is when a workspace
 usually discovers the option.
 
@@ -233,7 +233,7 @@ usually discovers the option.
 <workspace-root>/main/AGENTS.md            -> harness/collection-AGENTS.md
 ```
 
-`git -C main/harness status` is clean. `wtc status --no-watch` from
+`git -C main/harness status` is clean. `taba status --no-watch` from
 `main/harness` prints the `main` collection.
 
 Then `instructions/worktree-workspace.md` is the rest of the map.

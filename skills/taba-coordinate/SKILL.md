@@ -8,7 +8,7 @@ description: Coordinate a scoped project through visible Herdr task collections,
 Read `harness/roles/coordinator.md` from the collection root. It is the shared,
 agent-agnostic role contract; this skill is its entry point, not a second runbook.
 
-1. Read `WTC-SCOPE.md`, repository instructions and the continuation pointers it
+1. Read `SCOPE.md`, repository instructions and the continuation pointers it
    names. Identify the current objective, authorization, holds and live owners.
 2. Reconcile affected current facts and previous coordinator ownership. Do not
    resume a completed release or unpause work from historical handoff text.

@@ -8,7 +8,7 @@ description: Plan a scoped project with the human — shape issues and acceptanc
 Read `harness/roles/planner.md` from the collection root. It is the shared,
 agent-agnostic role contract; this skill is its entry point, not a second runbook.
 
-1. Read `WTC-SCOPE.md`, repository instructions and the coordinator role.
+1. Read `SCOPE.md`, repository instructions and the coordinator role.
    Identify the release goal, holds and whether the scope records the planner
    as owner of planning metadata; until it does, propose rather than write.
 2. Ground the plan in current issues, milestones, open PRs and main. Reuse a
