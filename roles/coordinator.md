@@ -148,7 +148,8 @@ item once, including when several sessions share a GitHub account.
 
 If the target's trusted default branch lacks the tool or its workflow, keep
 one advisory issue comment with a public-safe alias, issue-based collection
-name, scope, state and UTC expiry.
+name, scope, state and UTC expiry. Keep hostnames, local paths, credentials,
+private identities and adoption relationships out of every claim.
 Recheck for competing comments before acting. Renew on real transitions and
 edit the comment to release the claim when work lands, stops or changes hands.
 Expiry alone never authorizes taking over a branch or stopping an agent.
