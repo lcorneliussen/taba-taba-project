@@ -146,8 +146,9 @@ Follow [the shared writer check](../collection-AGENTS.md#one-writer-per-issue-or
 before assigning work. Reuse an existing owner. Have the writer claim the
 item once, including when several sessions share a GitHub account.
 
-Where the forge has no claim tool, keep one advisory issue comment with a
-public-safe alias, issue-based collection name, scope, state and UTC expiry.
+If the target's trusted default branch lacks the tool or its workflow, keep
+one advisory issue comment with a public-safe alias, issue-based collection
+name, scope, state and UTC expiry.
 Recheck for competing comments before acting. Renew on real transitions and
 edit the comment to release the claim when work lands, stops or changes hands.
 Expiry alone never authorizes taking over a branch or stopping an agent.
