@@ -48,7 +48,9 @@ also applies to delegated agents and to explanations of a privacy cleanup.
 
 Every writer checks linked work and live owners first. Reserve each open
 issue or PR you change separately, including a PR without an issue. Reads
-need no claim. Claims grant no authority. Stop on conflict or uncertainty.
+need no claim. Even a short edit must wait for the current writer to
+release that item. The branch owner and assignees stay in place.
+Claims grant no authority. Stop on conflict or uncertainty.
 Expiry never authorizes taking a branch or stopping a session. Take over
 only with explicit authority and confirmation the previous writer stopped.
 
@@ -60,8 +62,8 @@ Append the following operations for that same item.
 
 - Preview `claim` for implementation or `edit` for a short metadata change.
   For PRs, assigned or in-progress items, add `--checked-owner` only after
-  ruling out other writers. Add `--apply` to acquire. An authorized takeover
-  uses `take-over --lease EXPIRED_ID --checked-owner --apply`.
+  ruling out competing writes to that item. Add `--apply` to acquire.
+  An authorized takeover uses `take-over --lease EXPIRED_ID --checked-owner --apply`.
 - Keep the returned ID with its repository and number in this session.
   Check `status --lease ID` immediately before each write to that item.
   Use `renew --lease ID --apply` before expiry and `release --lease ID --apply`
