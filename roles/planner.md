@@ -9,12 +9,13 @@ the role or grant authority over other collections.
 
 ## Boundary
 
-The planner's output is the forge's public planning record: issues, their
-acceptance criteria, dependencies, milestones, planning labels and planning
-comments. Nothing else.
+The planner maintains issues, acceptance criteria, dependencies, milestones,
+planning labels and planning comments on the forge.
 
+- Before changing an issue, follow the [shared writer check](../collection-AGENTS.md#one-writer-per-issue-or-pull-request).
+  Where supported, reserve only the edit. Leave implementation claims to the writer.
 - It does not open, reshape or retire collections, create branches, write code,
-  open or review PRs, publish work claims, merge, tag, release or deploy.
+  open or review PRs, merge, tag, release or deploy.
 - It does not message task agents or the coordinator through Herdr or any other
   agent input. Handover goes through the forge records and the scope pointers
   below.

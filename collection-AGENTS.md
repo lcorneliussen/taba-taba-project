@@ -44,6 +44,20 @@ also applies to delegated agents and to explanations of a privacy cleanup.
    restrictions are per repo.
 3. **`harness/instructions/`** — geometry, branch policy, secrets, skills.
 
+## One writer per issue or pull request
+
+Every session checks the item, linked work and live owners before writing.
+Read-only checks need no claim. A claim never grants authority.
+
+If the target's trusted default branch ships `tools/ci/work_claim.py` and
+`.github/workflows/work-claim.yml`, run the tool from that trusted checkout.
+`python3 -I tools/ci/work_claim.py OWNER/REPO NUMBER` reads the record.
+Preview `claim` for implementation or `edit` for a short metadata change.
+Apply with `--apply` and keep the returned lease ID. Check `status --lease ID`
+before writing, renew while active and release on handoff or completion.
+Stop on conflict or an unverified result. Check the owner before taking over
+expired work. A linked issue and PR each have their own record.
+
 ## Coordinator role
 
 When the user asks “you are a coordinator; get going” or otherwise explicitly
