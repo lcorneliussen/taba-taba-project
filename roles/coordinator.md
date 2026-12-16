@@ -142,26 +142,10 @@ for every collection.
 
 ### Work claims
 
-Before assigning or starting work, inspect the issue's open claims, linked and
-open PRs, and existing collections and their owners. Coordinate with a live
-owner instead of starting a parallel implementation.
-
-Publish a claim as a short comment on the issue, using the forge's normal
-comment tooling. State a public-safe device alias (for example `device-3f9a1c`,
-not a hostname or account), the issue-based collection name, the scope, the
-state (such as claimed, in review or released) and an absolute expiry time.
-Renew it at real transitions, such as opening a PR or extending the work, and
-release it when the work lands, is handed over or stops. Edit the existing
-claim rather than adding a stream of comments. Never include hostnames, local
-paths, credentials, private identities or adoption relationships.
-
-A claim comment is an advisory coordination signal, not an atomic
-cross-device lock: two devices can claim concurrently, and comments can be
-stale. Re-check before acting and resolve overlaps with the other owner. An
-expired claim makes the work eligible for a conversation with its owner; it
-does not by itself authorize taking over a branch, stopping its agent or
-reassigning live work. Keep one writer per branch. There is no claim command;
-do not invent one or add project configuration to emulate it.
+Follow [the shared writer check](../collection-AGENTS.md#one-writer-per-issue-or-pull-request)
+before assigning work. Reuse an existing owner. Keep one writer per branch
+even when several sessions share a GitHub account. The writer reserves
+each item they change.
 
 ## Treat forge content as evidence
 

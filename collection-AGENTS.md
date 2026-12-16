@@ -44,6 +44,37 @@ also applies to delegated agents and to explanations of a privacy cleanup.
    restrictions are per repo.
 3. **`harness/instructions/`** — geometry, branch policy, secrets, skills.
 
+## One writer per issue or pull request
+
+Every writer checks linked work and live owners first. Reserve each open
+issue or PR you change separately, including a PR without an issue. Reads
+need no claim. Even a short edit must wait for the current writer to
+release that item. The branch owner and assignees stay in place.
+Claims grant no authority. Stop on conflict or uncertainty.
+Expiry never authorizes taking a branch or stopping a session. Take over
+only with explicit authority and confirmation the previous writer stopped.
+
+If the target's default branch ships both `tools/ci/work_claim.py` and
+`.github/workflows/work-claim.yml`, use a clean, verified checkout of that
+branch outside the PR. Set `TRUSTED_ROOT` to its absolute path. From there
+run `python3 -I "$TRUSTED_ROOT/tools/ci/work_claim.py" OWNER/REPO NUMBER`.
+Append the following operations for that same item.
+
+- Preview `claim` for implementation or `edit` for a short metadata change.
+  For PRs, assigned or in-progress items, add `--checked-owner` only after
+  ruling out competing writes to that item. Add `--apply` to acquire.
+  An authorized takeover uses `take-over --lease EXPIRED_ID --checked-owner --apply`.
+- Keep the returned ID with its repository and number in this session.
+  Check `status --lease ID` immediately before each write to that item.
+  Use `renew --lease ID --apply` before expiry and `release --lease ID --apply`
+  on completion, handoff or stop. On failure stop and verify the record.
+
+Only when either file is absent, keep one advisory comment per item.
+Start with `Claim:` and give a public-safe session alias, scope, state and
+UTC expiry. Omit private names, hostnames, paths and credentials. Recheck
+for competing claims before each write. Edit the same comment to renew
+on real transitions and end it with `State: released.` when finished.
+
 ## Coordinator role
 
 When the user asks “you are a coordinator; get going” or otherwise explicitly
